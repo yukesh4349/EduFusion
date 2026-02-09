@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revision - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <nav class="glass-nav">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <h2 class="gradient-text"><a href="dashboard.html" style="text-decoration: none; color: inherit;">EduFusion
+                    AI</a></h2>
+        </div>
+    </nav>
+
+    <div class="container section">
+        <h1 class="gradient-text fade-in" style="text-align: center; margin-bottom: 40px;">Spaced Repetition Review</h1>
+
+        <div class="glass-card fade-in" style="max-width: 600px; margin: 0 auto; padding: 40px; text-align: center;">
+            <p style="color: var(--text-muted); margin-bottom: 20px;">No cards due for review today!</p>
+            <a href="flashcards.html" class="btn btn-primary">Create New Flashcards</a>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script>
+        checkAuth();
+        particlesJS.load('particles-js', 'assets/particles.json');
+    </script>
+</body>
+
+</html>

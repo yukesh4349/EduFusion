@@ -1,0 +1,232 @@
+/* Progress Constellation Styles */
+:root {
+    --planet-size: 60px;
+    --planet-color-locked: #4a5568;
+    --planet-color-unlocked: #ec4899;
+    --planet-color-completed: #10b981;
+    --line-color: rgba(255, 255, 255, 0.2);
+}
+
+.constellation-container {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    margin: 40px auto;
+    /* overflow: hidden; */
+    /* Allow tooltips to overflow if needed, but usually hidden is safer for layout */
+    overflow: visible;
+    padding: 20px;
+}
+
+/* SVG Line Element */
+.constellation-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.connection-line {
+    stroke: var(--line-color);
+    stroke-width: 2;
+    stroke-dasharray: 10;
+    animation: dash 30s linear infinite;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: 1000;
+    }
+}
+
+/* Planets */
+.planet {
+    position: absolute;
+    width: var(--planet-size);
+    height: var(--planet-size);
+    border-radius: 50%;
+    background: var(--planet-color-locked);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.planet:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 25px var(--primary);
+}
+
+.planet.unlocked {
+    background: var(--planet-color-unlocked);
+    box-shadow: 0 0 15px var(--planet-color-unlocked);
+    animation: pulse 2s infinite;
+}
+
+.planet.completed {
+    background: var(--planet-color-completed);
+    box-shadow: 0 0 15px var(--planet-color-completed);
+}
+
+.planet-label {
+    position: absolute;
+    bottom: -30px;
+    width: 150px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-color);
+    pointer-events: none;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Comet */
+.comet {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 40px var(--primary);
+    z-index: 3;
+    pointer-events: none;
+    transition: all 0.1s linear;
+}
+
+.comet::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fff);
+    transform-origin: right;
+    animation: tail 0.5s infinite alternate;
+}
+
+/* Insight Tooltip */
+.planet-insight {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 30, 0.95);
+    border: 1px solid var(--primary);
+    padding: 15px;
+    border-radius: 10px;
+    width: 220px;
+    color: #fff;
+    font-size: 0.85rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    backdrop-filter: blur(5px);
+    z-index: 10;
+}
+
+.planet:hover .planet-insight {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-10px);
+}
+
+.insight-stat {
+    display: block;
+    color: var(--secondary);
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+/* Holographic Cards */
+.holo-card-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    pointer-events: none;
+    /* Let clicks pass through unless on specific card */
+}
+
+.holo-card {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--secondary);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 12px;
+    width: 280px;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+    transform: translateX(120%);
+    /* Start off-screen */
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.27);
+    pointer-events: auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.holo-card.show {
+    transform: translateX(0);
+}
+
+.holo-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: holo-shine 3s infinite;
+}
+
+@keyframes holo-shine {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.holo-title {
+    font-weight: bold;
+    color: var(--secondary);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.holo-body {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(236, 72, 153, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
+    }
+}

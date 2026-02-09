@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Notes - EduFusion</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/notes.css">
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-card">
+        <div class="nav-logo">
+            <h1 class="gradient-text">EduFusion</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="notes-header glass-card">
+            <div>
+                <h2 class="gradient-text">Smart Notes</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Organize your learning with Cornell-style notes
+                </p>
+            </div>
+            <div class="header-actions">
+                <button id="new-note-btn" class="btn btn-primary">📝 New Note</button>
+                <button id="my-notes-btn" class="btn btn-outline">📚 My Notes</button>
+            </div>
+        </div>
+
+        <!-- Notes List View -->
+        <div id="notes-list-view" class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+            <h3 style="margin-bottom: 1.5rem;">My Notes</h3>
+            <div id="notes-grid" class="notes-grid">
+                <!-- Notes will be dynamically loaded -->
+            </div>
+        </div>
+
+        <!-- Note Editor View -->
+        <div id="note-editor-view" style="display: none;">
+            <!-- Cornell Notes Template -->
+            <div class="cornell-container glass-card">
+                <div class="cornell-header">
+                    <input type="text" id="note-title" class="note-title-input"
+                        placeholder="Note Title (e.g., Introduction to Calculus)">
+                    <div class="note-meta">
+                        <input type="text" id="note-subject" class="note-subject-input" placeholder="Subject">
+                        <input type="text" id="note-topic" class="note-topic-input" placeholder="Topic/Chapter">
+                        <span id="note-date" class="note-date"></span>
+                    </div>
+                </div>
+
+                <div class="cornell-body">
+                    <!-- Cues Column -->
+                    <div class="cornell-cues">
+                        <div class="column-label">Cues & Questions</div>
+                        <textarea id="cues-area"
+                            placeholder="Write key questions and prompts here...&#10;&#10;• What is calculus?&#10;• Key formulas?&#10;• Important concepts?"></textarea>
+                    </div>
+
+                    <!-- Notes Column -->
+                    <div class="cornell-notes">
+                        <div class="column-label">Notes</div>
+                        <textarea id="notes-area"
+                            placeholder="Write your main notes here...&#10;&#10;Include:&#10;- Definitions&#10;- Explanations&#10;- Examples&#10;- Diagrams (describe them)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="cornell-summary">
+                    <div class="column-label">Summary</div>
+                    <textarea id="summary-area"
+                        placeholder="Summarize the main points... (or use AI to generate)"></textarea>
+                </div>
+
+                <!-- Actions Bar -->
+                <div class="notes-actions">
+                    <div class="actions-left">
+                        <button id="save-note-btn" class="btn btn-primary">💾 Save Note</button>
+                        <button id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                    <div class="actions-right">
+                        <button id="ai-summarize-btn" class="btn btn-outline">✨ AI Summarize</button>
+                        <button id="export-btn" class="btn btn-outline">📥 Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI & Related Materials Panel -->
+            <div class="side-panel glass-card">
+                <div class="panel-section">
+                    <h4>🤖 AI Suggestions</h4>
+                    <div id="ai-suggestions" class="suggestions-content">
+                        <p class="empty-state-text">Start writing notes to get AI-powered suggestions!</p>
+                    </div>
+                    <button id="get-suggestions-btn" class="btn btn-outline" style="width: 100%; margin-top: 1rem;">Get
+                        Smart Tips</button>
+                </div>
+
+                <div class="panel-section">
+                    <h4>🔗 Related Materials</h4>
+                    <div id="related-materials" class="related-content">
+                        <!-- Related quizzes and study plans -->
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h4>📊 Note Stats</h4>
+                    <div class="note-stats">
+                        <div class="stat-item-small">
+                            <span class="stat-label-small">Word Count</span>
+                            <span class="stat-value-small" id="word-count">0</span>
+                        </div>
+                        <div class="stat-item-small">
+                            <span class="stat-label-small">Characters</span>
+                            <span class="stat-value-small" id="char-count">0</span>
+                        </div>
+                        <div class="stat-item-small">
+                            <span class="stat-label-small">Read Time</span>
+                            <span class="stat-value-small" id="read-time">0 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal" style="display: none;">
+        <div class="modal-content glass-card">
+            <h3>Export Note</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Choose export format:</p>
+            <div class="export-options">
+                <button id="export-pdf-btn" class="export-option-btn">
+                    <span class="export-icon">📄</span>
+                    <span>PDF Document</span>
+                </button>
+                <button id="export-markdown-btn" class="export-option-btn">
+                    <span class="export-icon">📝</span>
+                    <span>Markdown (.md)</span>
+                </button>
+                <button id="export-txt-btn" class="export-option-btn">
+                    <span class="export-icon">📋</span>
+                    <span>Plain Text (.txt)</span>
+                </button>
+            </div>
+            <button id="close-export-modal" class="btn btn-secondary"
+                style="width: 100%; margin-top: 1rem;">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loader-spinner"></div>
+        <p class="loading-text">Processing with AI...</p>
+    </div>
+
+    <script src="js/notes.js"></script>
+</body>
+
+</html>

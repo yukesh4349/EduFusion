@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hints Generator - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <a href="dashboard.html" style="text-decoration: none;">
+                <h2 class="gradient-text">EduFusion</h2>
+            </a>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button onclick="toggleTTS()" id="tts-btn" class="btn btn-outline"
+                    style="padding: 8px 16px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <span id="tts-icon">🔊</span> TTS
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container section">
+        <div class="fade-in" style="margin-bottom: 40px;">
+            <h1 style="margin-bottom: 10px;">💡 Hints Generator</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Get quick revision hints, memory cues, and layered
+                learning tips</p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="glass-card fade-in" style="padding: 40px; margin-bottom: 30px;">
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Topic</label>
+                <input type="text" id="topic-input" placeholder="e.g., Quantum Mechanics, JavaScript Arrays..."
+                    style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Specific Question
+                    (Optional)</label>
+                <textarea id="question-input" placeholder="Enter a specific question or concept you need hints for..."
+                    rows="3"
+                    style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem; resize: vertical;"></textarea>
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Upload Notes (Optional)</label>
+                <input type="file" id="file-input" accept=".pdf,.docx,.txt"
+                    style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white;">
+            </div>
+
+            <button onclick="generateHints()" class="btn btn-primary"
+                style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                Generate Hints
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" style="display: none; text-align: center; padding: 40px;">
+            <div class="glass-card" style="padding: 40px;">
+                <h3 style="color: var(--primary);">Generating Hints...</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">Preparing your revision cues</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" style="display: none;">
+            <!-- Quick Concept Hints -->
+            <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">⚡ Quick Concept Hints</h2>
+                <div id="quick-hints-container"></div>
+            </div>
+
+            <!-- Memory Cues -->
+            <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+                <h2 style="color: var(--secondary); margin-bottom: 20px;">🧠 Memory Cues</h2>
+                <div id="memory-cues-container"></div>
+            </div>
+
+            <!-- Revision Bullets -->
+            <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+                <h2 style="color: var(--accent); margin-bottom: 20px;">📌 Revision Bullets</h2>
+                <div id="revision-container"></div>
+            </div>
+
+            <!-- Layered Hints -->
+            <div class="glass-card fade-in" style="padding: 30px;">
+                <h2 style="color: #06b6d4; margin-bottom: 20px;">🎯 Layered Hints</h2>
+
+                <details style="margin-bottom: 15px; cursor: pointer;">
+                    <summary
+                        style="padding: 15px; background: rgba(42, 199, 255, 0.1); border-radius: 8px; font-weight: 600; color: #4ade80;">
+                        Easy Level
+                    </summary>
+                    <div id="easy-hints" style="padding: 15px; margin-top: 10px;"></div>
+                </details>
+
+                <details style="margin-bottom: 15px; cursor: pointer;">
+                    <summary
+                        style="padding: 15px; background: rgba(155, 89, 255, 0.1); border-radius: 8px; font-weight: 600; color: #f59e0b;">
+                        Medium Level
+                    </summary>
+                    <div id="medium-hints" style="padding: 15px; margin-top: 10px;"></div>
+                </details>
+
+                <details style="cursor: pointer;">
+                    <summary
+                        style="padding: 15px; background: rgba(236, 72, 153, 0.1); border-radius: 8px; font-weight: 600; color: #ec4899;">
+                        Hard Level
+                    </summary>
+                    <div id="hard-hints" style="padding: 15px; margin-top: 10px;"></div>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/hints.js"></script>
+    <script src="js/tts.js"></script>
+    <script>
+        checkAuth();
+        particlesJS.load('particles-js', 'assets/particles.json');
+    </script>
+</body>
+
+</html>

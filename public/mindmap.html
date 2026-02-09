@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mind Map - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <style>
+        #cy {
+            width: 100%;
+            height: 600px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+
+<body style="background: transparent;">
+
+    <div class="container section" style="padding-top: 0; max-width: 1200px;">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 class="gradient-text fade-in" style="font-size: 2.5rem; margin-bottom: 15px;">🧠 AI Mind Map Generator
+            </h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Visualize complex concepts with interactive mind
+                maps</p>
+        </div>
+
+        <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+            <div style="display: flex; gap: 15px; align-items: flex-end;">
+                <div style="flex: 1;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-muted); font-weight: 600;">Enter
+                        Topic</label>
+                    <input type="text" id="topic" placeholder="e.g., Photosynthesis, World War II, Neural Networks..."
+                        style="width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 10px; color: white; outline: none; font-size: 1rem; transition: all 0.3s ease;"
+                        onkeypress="if(event.key === 'Enter') document.getElementById('generate-btn').click()">
+                </div>
+                <button id="generate-btn" class="btn btn-primary" style="padding: 14px 30px; white-space: nowrap;">
+                    <span style="display: flex; align-items: center; gap: 8px;">
+                        <span>Generate</span>
+                        <span style="font-size: 0.85rem; opacity: 0.8;">(+25 XP)</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" style="display: none; text-align: center; margin: 50px;">
+            <div class="glass-card" style="padding: 40px;">
+                <div class="float-anim" style="font-size: 3rem; margin-bottom: 15px;">🧠</div>
+                <h3 style="color: var(--primary); margin-bottom: 10px;">Visualizing Concepts...</h3>
+                <p style="color: var(--text-muted);">Creating your interactive mind map</p>
+            </div>
+        </div>
+
+        <div id="mindmap-container" class="fade-in" style="display: none; margin-top: 20px;">
+            <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    💡 <strong>Tip:</strong> Click nodes to focus • Hover for details • Scroll to zoom
+                </p>
+                <button onclick="resetMindMapView()" class="btn btn-outline"
+                    style="padding: 8px 16px; font-size: 0.85rem;">
+                    Reset View
+                </button>
+            </div>
+            <div id="cy"
+                style="width: 100%; height: 650px; background: rgba(0, 0, 0, 0.3); border-radius: 16px; border: 1px solid var(--glass-border); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);">
+            </div>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/mindmap.js"></script>
+    <script src="js/tts.js"></script>
+    <script>
+        // No auth check needed here as it runs in iframe
+    </script>
+</body>
+
+</html>

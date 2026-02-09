@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body style="background: transparent;">
+
+    <div class="container section" style="padding-top: 0;">
+        <h1 class="gradient-text fade-in" style="text-align: center; margin-bottom: 40px;">AI Quiz Generator</h1>
+
+        <!-- Setup Form -->
+        <div id="quiz-setup" class="glass-card fade-in" style="max-width: 600px; margin: 0 auto; padding: 40px;">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; color: var(--text-muted);">Topic</label>
+                <input type="text" id="topic" placeholder="e.g., Quantum Physics, French Revolution"
+                    style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; outline: none;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; color: var(--text-muted);">Difficulty</label>
+                <select id="difficulty"
+                    style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; outline: none;">
+                    <option value="Easy" style="background: #0f172a;">Easy</option>
+                    <option value="Medium" style="background: #0f172a;">Medium</option>
+                    <option value="Hard" style="background: #0f172a;">Hard</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; margin-bottom: 10px; color: var(--text-muted);">Number of
+                    Questions</label>
+                <input type="number" id="count" value="5" min="1" max="10"
+                    style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; outline: none;">
+            </div>
+            <button id="generate-btn" class="btn btn-primary" style="width: 100%;">Generate Quiz (+40 XP)</button>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" style="display: none; text-align: center; margin-top: 50px;">
+            <div class="float-anim" style="font-size: 2rem;">🤖 Generating Questions...</div>
+        </div>
+
+        <!-- Quiz Area -->
+        <div id="quiz-area" style="display: none; max-width: 800px; margin: 0 auto;">
+            <div id="questions-container"></div>
+            <button id="submit-quiz" class="btn btn-primary" style="width: 100%; margin-top: 30px;">Submit Quiz</button>
+        </div>
+
+        <!-- Results -->
+        <div id="results-area" class="glass-card fade-in"
+            style="display: none; max-width: 600px; margin: 0 auto; padding: 40px; text-align: center;">
+            <h2 style="margin-bottom: 20px;">Quiz Completed!</h2>
+            <div style="font-size: 3rem; font-weight: bold; margin-bottom: 20px;" class="gradient-text"
+                id="score-display">0/0</div>
+            <p style="color: var(--text-muted); margin-bottom: 30px;" id="xp-gained">+0 XP Gained</p>
+            <button onclick="window.parent.navigateFromFrame('dashboard')" class="btn btn-primary">Back to
+                Dashboard</button>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/tts.js"></script>
+    <script>
+        // No auth check needed here
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduFusion - AI Learning Evolved</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+  <div id="particles-js"></div>
+
+  <!-- Navbar -->
+  <nav class="glass-nav">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+      <h2 class="gradient-text" style="font-size: 1.8rem;">EduFusion</h2>
+      <div>
+        <a href="login.html" class="btn btn-outline" style="margin-right: 10px; text-decoration: none;">Login</a>
+        <a href="signup.html" class="btn btn-primary" style="text-decoration: none;">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="section" style="min-height: 85vh; display: flex; align-items: center; padding: 80px 0;">
+    <div class="container" style="display: flex; align-items: center; gap: 60px;">
+      <div style="flex: 1.2;" class="fade-in">
+        <h1 style="font-size: 4rem; line-height: 1.2; margin-bottom: 25px;">
+          Master Any Skill with<br>
+          <span class="gradient-text" style="font-size: 4.5rem;">EduFusion</span>
+        </h1>
+        <p style="font-size: 1.3rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+          Your intelligent learning companion powered by advanced AI technology. Level up your knowledge, earn XP,
+          unlock achievements, and explore cutting-edge study tools designed to accelerate your academic success.
+        </p>
+        <p style="font-size: 1.15rem; color: var(--text-muted); margin-bottom: 25px; line-height: 1.6;">
+          🎯 Generate personalized quizzes • 🧠 Create mind maps • 📅 Build study plans • 🎮 Gamified learning
+          experience
+        </p>
+        <div style="display: flex; gap: 15px; margin-top: 35px;">
+          <a href="signup.html" class="btn btn-primary"
+            style="font-size: 1.15rem; padding: 15px 35px; text-decoration: none;">Start Learning Now</a>
+          <a href="#features" class="btn btn-outline"
+            style="font-size: 1.15rem; padding: 15px 35px; text-decoration: none;">Explore Features</a>
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <!-- Neon AI Brain Illustration -->
+        <div class="glass-card ai-brain-container"
+          style="width: 500px; height: 400px; display: flex; align-items: center; justify-content: center; position: relative; overflow: visible; box-shadow: 0 8px 32px rgba(42, 199, 255, 0.25);">
+          <img src="assets/ai-brain.png" alt="AI Brain" class="ai-brain-image"
+            style="width: 85%; height: auto; filter: drop-shadow(0 0 35px rgba(42, 199, 255, 0.7)) drop-shadow(0 0 20px rgba(155, 89, 255, 0.5)); animation: floatBrain 4s ease-in-out infinite;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="section" style="padding: 100px 0;">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 20px; font-size: 3rem;">Why Choose EduFusion?</h2>
+      <p
+        style="text-align: center; color: var(--text-muted); font-size: 1.2rem; margin-bottom: 60px; max-width: 700px; margin-left: auto; margin-right: auto;">
+        Experience the future of learning with our AI-powered platform designed to make education engaging, effective,
+        and enjoyable.
+      </p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px;">
+        <div class="glass-card" style="padding: 35px; transition: transform 0.3s;">
+          <div style="font-size: 3rem; margin-bottom: 15px;">🤖</div>
+          <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 1.4rem;">AI Quiz Generator</h3>
+          <p style="color: var(--text-muted); line-height: 1.7;">Instantly generate customized quizzes on any topic.
+            Track your progress, identify weak areas, and master subjects faster with intelligent question generation.
+          </p>
+        </div>
+        <div class="glass-card" style="padding: 35px; transition: transform 0.3s;">
+          <div style="font-size: 3rem; margin-bottom: 15px;">🧠</div>
+          <h3 style="color: var(--secondary); margin-bottom: 15px; font-size: 1.4rem;">Smart Mind Maps</h3>
+          <p style="color: var(--text-muted); line-height: 1.7;">Visualize complex concepts with AI-generated
+            interactive mind maps. Connect ideas, understand relationships, and retain information better.</p>
+        </div>
+        <div class="glass-card" style="padding: 35px; transition: transform 0.3s;">
+          <div style="font-size: 3rem; margin-bottom: 15px;">🎮</div>
+          <h3 style="color: var(--accent); margin-bottom: 15px; font-size: 1.4rem;">Gamified Learning</h3>
+          <p style="color: var(--text-muted); line-height: 1.7;">Earn XP, level up, and unlock achievements as you
+            learn. Stay motivated with our engaging gamification system that makes studying fun.</p>
+        </div>
+        <div class="glass-card" style="padding: 35px; transition: transform 0.3s;">
+          <div style="font-size: 3rem; margin-bottom: 15px;">📋</div>
+          <h3 style="color: #8b5cf6; margin-bottom: 15px; font-size: 1.4rem;">Question Banks</h3>
+          <p style="color: var(--text-muted); line-height: 1.7;">Generate comprehensive exam-ready question banks from
+            your notes. Get MCQs, short answers, and long-form questions instantly.</p>
+        </div>
+        <div class="glass-card" style="padding: 35px; transition: transform 0.3s;">
+          <div style="font-size: 3rem; margin-bottom: 15px;">💡</div>
+          <h3 style="color: #06b6d4; margin-bottom: 15px; font-size: 1.4rem;">Smart Hints</h3>
+          <p style="color: var(--text-muted); line-height: 1.7;">Get intelligent revision hints and memory cues. Our AI
+            provides layered hints to help you understand concepts at your own pace.</p>
+        </div>
+        <div class="glass-card" style="padding: 35px; transition: transform 0.3s;">
+          <div style="font-size: 3rem; margin-bottom: 15px;">📅</div>
+          <h3 style="color: #f59e0b; margin-bottom: 15px; font-size: 1.4rem;">Study Planner</h3>
+          <p style="color: var(--text-muted); line-height: 1.7;">Create personalized study schedules tailored to your
+            goals. Stay organized and on track with AI-optimized learning plans.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section"
+    style="padding: 80px 0; background: linear-gradient(135deg, rgba(42, 199, 255, 0.05), rgba(155, 89, 255, 0.05));">
+    <div class="container">
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; text-align: center;">
+        <div class="fade-in">
+          <h3 style="font-size: 3.5rem; color: var(--primary); margin-bottom: 10px;">10+</h3>
+          <p style="color: var(--text-muted); font-size: 1.1rem;">AI-Powered Tools</p>
+        </div>
+        <div class="fade-in">
+          <h3 style="font-size: 3.5rem; color: var(--secondary); margin-bottom: 10px;">∞</h3>
+          <p style="color: var(--text-muted); font-size: 1.1rem;">Topics Available</p>
+        </div>
+        <div class="fade-in">
+          <h3 style="font-size: 3.5rem; color: var(--accent); margin-bottom: 10px;">24/7</h3>
+          <p style="color: var(--text-muted); font-size: 1.1rem;">AI Tutor Support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="section" style="padding: 100px 0;">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 60px; font-size: 3rem;">How It Works</h2>
+      <div style="display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
+
+        <!-- Step 1 -->
+        <div class="glass-card fade-in"
+          style="flex: 1; padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; min-width: 280px;">
+          <div
+            style="width: 80px; height: 80px; border-radius: 50%; background: rgba(0, 242, 255, 0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 25px; border: 1px solid rgba(0, 242, 255, 0.3); font-size: 2rem;">
+            1
+          </div>
+          <h3 style="color: var(--primary); margin-bottom: 15px;">Sign Up</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Create your free account to unlock personalized
+            learning tools and track your progress.</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card fade-in"
+          style="flex: 1; padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; min-width: 280px; animation-delay: 0.2s;">
+          <div
+            style="width: 80px; height: 80px; border-radius: 50%; background: rgba(191, 0, 255, 0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 25px; border: 1px solid rgba(191, 0, 255, 0.3); font-size: 2rem;">
+            2
+          </div>
+          <h3 style="color: var(--secondary); margin-bottom: 15px;">Choose Your Path</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Select your subjects, upload your notes, or let our AI
+            generate a custom curriculum for you.</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card fade-in"
+          style="flex: 1; padding: 40px; text-align: center; display: flex; flex-direction: column; align-items: center; min-width: 280px; animation-delay: 0.4s;">
+          <div
+            style="width: 80px; height: 80px; border-radius: 50%; background: rgba(255, 0, 85, 0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 25px; border: 1px solid rgba(255, 0, 85, 0.3); font-size: 2rem;">
+            3
+          </div>
+          <h3 style="color: var(--accent); margin-bottom: 15px;">Master & Evolve</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Take quizzes, visualize concepts, and level up your
+            knowledge with real-time AI feedback.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Showcase 1: Immersive Dashboard -->
+  <section class="section" style="padding: 100px 0; overflow: hidden;">
+    <div class="container" style="display: flex; align-items: center; gap: 60px; flex-wrap: wrap;">
+      <div style="flex: 1;" class="fade-in">
+        <h2 style="font-size: 2.8rem; margin-bottom: 25px;">Your Central <span class="gradient-text">Command
+            Center</span></h2>
+        <p style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 30px;">
+          Experience a study environment like no other. Our 3D immersive dashboard puts all your learning tools at your
+          fingertips in a visually stunning interface. Track your progress, access modules, and stay organized in style.
+        </p>
+        <ul style="list-style: none; padding: 0; margin-bottom: 30px;">
+          <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px; color: var(--text-main);">
+            <div
+              style="width: 24px; height: 24px; background: rgba(0, 242, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+              ✓</div>
+            Real-time analytics visualization
+          </li>
+          <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px; color: var(--text-main);">
+            <div
+              style="width: 24px; height: 24px; background: rgba(0, 242, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+              ✓</div>
+            Customizable widgets and layout
+          </li>
+          <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 15px; color: var(--text-main);">
+            <div
+              style="width: 24px; height: 24px; background: rgba(0, 242, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+              ✓</div>
+            Dark mode optimized for late-night study
+          </li>
+        </ul>
+        <a href="signup.html" class="btn btn-outline" style="border-radius: 30px;">Explore Dashboard</a>
+      </div>
+      <div style="flex: 1; display: flex; justify-content: center;" class="fade-in">
+        <div class="glass-card"
+          style="padding: 10px; border-radius: 20px; transform: perspective(1000px) rotateY(-10deg); box-shadow: 20px 20px 60px rgba(0,0,0,0.5);">
+          <img src="assets/ai-dashboard-3d.png" alt="Immersive Dashboard"
+            style="width: 100%; border-radius: 15px; display: block;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Showcase 2: AI Human Companion -->
+  <section class="section" style="padding: 100px 0;">
+    <div class="container" style="display: flex; align-items: center; gap: 60px; flex-wrap: wrap-reverse;">
+      <div style="flex: 1; display: flex; justify-content: center; position: relative;" class="fade-in">
+        <div
+          style="position: absolute; width: 300px; height: 300px; background: var(--secondary); filter: blur(150px); opacity: 0.2; border-radius: 50%; z-index: -1;">
+        </div>
+        <img src="assets/ai-human.png" alt="AI Tuning Companion"
+          style="max-height: 500px; width: auto; filter: drop-shadow(0 0 30px rgba(191, 0, 255, 0.3));">
+      </div>
+      <div style="flex: 1;" class="fade-in">
+        <h2 style="font-size: 2.8rem; margin-bottom: 25px;">Meet Your <span class="gradient-text"
+            style="--gradient: linear-gradient(135deg, #bf00ff 0%, #ff0055 100%);">AI Tutor</span></h2>
+        <p style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 30px;">
+          Stuck on a problem? Our advanced AI tutor is available 24/7 to guide you. It doesn't just give answers; it
+          explains concepts, offers hints, and adapts to your unique learning style.
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+          <div class="glass-card" style="padding: 20px; text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">💬</div>
+            <h4 style="color: #fff; margin-bottom: 5px;">Natural Chat</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Conversational learning flow</p>
+          </div>
+          <div class="glass-card" style="padding: 20px; text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">⚡</div>
+            <h4 style="color: #fff; margin-bottom: 5px;">Instant Help</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">0.1s response time</p>
+          </div>
+        </div>
+        <a href="signup.html" class="btn btn-primary" style="border-radius: 30px;">Chat with AI</a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- FAQ Section -->
+  <section class="section" style="padding: 100px 0;">
+    <div class="container" style="max-width: 800px;">
+      <h2 style="text-align: center; margin-bottom: 50px; font-size: 3rem;">Frequently Asked Questions</h2>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <div class="glass-card" style="padding: 25px; cursor: pointer;">
+          <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 10px;">How does the AI generation work?</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Our system uses advanced language models to analyze
+            your notes and topic requests, generating accurate quizzes, flashcards, and study plans in seconds.</p>
+        </div>
+
+        <div class="glass-card" style="padding: 25px; cursor: pointer;">
+          <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 10px;">Can I upload my own PDFs?</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">Yes! EduFusion Scholar users can upload PDFs and
+            lecture notes directly. Our AI will parse the content and create study materials automatically.</p>
+        </div>
+
+        <div class="glass-card" style="padding: 25px; cursor: pointer;">
+          <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 10px;">Is there a mobile app?</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;">EduFusion is a fully responsive progressive web app
+            (PWA), meaning it works perfectly on your phone, tablet, and desktop without needing a separate download.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="padding: 100px 0;">
+    <div class="container" style="text-align: center;">
+      <h2 style="font-size: 3rem; margin-bottom: 25px;">Ready to Transform Your Learning?</h2>
+      <p
+        style="color: var(--text-muted); font-size: 1.25rem; margin-bottom: 40px; max-width: 650px; margin-left: auto; margin-right: auto;">
+        Join thousands of students who are accelerating their academic success with EduFusion's AI-powered learning
+        platform.
+      </p>
+      <a href="signup.html" class="btn btn-primary"
+        style="font-size: 1.2rem; padding: 18px 45px; text-decoration: none;">Get Started For Free</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer
+    style="background: rgba(10, 15, 25, 0.8); border-top: 1px solid rgba(255, 255, 255, 0.1); padding: 80px 0 40px;">
+    <div class="container">
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 50px; margin-bottom: 60px;">
+
+        <div>
+          <h2 class="gradient-text" style="font-size: 1.8rem; margin-bottom: 20px;">EduFusion</h2>
+          <p style="color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+            Empowering students with AI-driven tools for a smarter, faster, and more engaging learning experience.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="color: #fff; margin-bottom: 25px;">Platform</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 15px;"><a href="#features"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Features</a></li>
+            <li style="margin-bottom: 15px;"><a href="signup.html"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Pricing</a></li>
+            <li style="margin-bottom: 15px;"><a href="login.html"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Login</a></li>
+            <li style="margin-bottom: 15px;"><a href="signup.html"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Sign Up</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color: #fff; margin-bottom: 25px;">Resources</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 15px;"><a href="#"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Blog</a></li>
+            <li style="margin-bottom: 15px;"><a href="#"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Community</a></li>
+            <li style="margin-bottom: 15px;"><a href="#"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Help Center</a></li>
+            <li style="margin-bottom: 15px;"><a href="#"
+                style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">Terms of Service</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color: #fff; margin-bottom: 25px;">Connect</h4>
+          <div style="display: flex; gap: 15px;">
+            <a href="#"
+              style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.1);">X</a>
+            <a href="#"
+              style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.1);">In</a>
+            <a href="#"
+              style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.1);">Ig</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div
+        style="text-align: center; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-muted);">
+        <p>&copy; 2025 EduFusion. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/global.js"></script>
+  <script>
+    /* Particles Config */
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#ffffff" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5, "random": false },
+        "size": { "value": 3, "random": true },
+        "line_linked": { "enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.4, "width": 1 },
+        "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": { "onhover": { "enable": true, "mode": "repulse" }, "onclick": { "enable": true, "mode": "push" }, "resize": true },
+        "modes": { "repulse": { "distance": 100, "duration": 0.4 }, "push": { "particles_nb": 4 } }
+      },
+      "retina_detect": true
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

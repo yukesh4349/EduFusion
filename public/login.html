@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <div class="container auth-container"
+        style="height: 100vh; display: flex; align-items: center; justify-content: center;">
+        <div class="glass-card auth-card" style="padding: 40px; width: 100%; max-width: 400px;">
+            <h2 class="gradient-text" style="text-align: center; margin-bottom: 30px;">Welcome Back</h2>
+            <form id="login-form">
+                <div class="fade-in-stagger-1" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-muted);">Email</label>
+                    <input type="email" id="email" required class="auth-input"
+                        style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; outline: none;">
+                </div>
+                <div class="fade-in-stagger-2" style="margin-bottom: 30px;">
+                    <label style="display: block; margin-bottom: 8px; color: var(--text-muted);">Password</label>
+                    <input type="password" id="password" required class="auth-input"
+                        style="width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; outline: none;">
+                </div>
+                <div id="error-message"
+                    style="display: none; background: rgba(236, 72, 153, 0.2); border: 1px solid #ec4899; padding: 12px; border-radius: 8px; margin-bottom: 20px; color: #ec4899; text-align: center;">
+                </div>
+                <button type="submit" id="login-btn" class="btn btn-primary fade-in-stagger-3"
+                    style="width: 100%;">Login</button>
+            </form>
+            <p class="fade-in-stagger-4" style="text-align: center; margin-top: 20px; color: var(--text-muted);">
+                Don't have an account? <a href="signup.html" style="color: var(--primary); text-decoration: none;">Sign
+                    up</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script>
+        particlesJS.load('particles-js', 'assets/particles.json');
+
+        // API_URL is defined in global.js
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('login-btn');
+            const errorMsg = document.getElementById('error-message');
+
+            // Hide previous errors
+            errorMsg.style.display = 'none';
+
+            // Disable button and show loading
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'Logging in...';
+
+            try {
+                console.log('Attempting login for:', email);
+                const apiBaseUrl = window.location.origin + '/api';
+                console.log('API URL:', apiBaseUrl + '/auth/login');
+
+                const res = await fetch(`${apiBaseUrl}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                console.log('Response status:', res.status);
+                const data = await res.json();
+                console.log('Response data:', data);
+
+                if (res.ok && data.token) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    console.log('Login successful, redirecting...');
+
+                    // Show success message briefly
+                    loginBtn.textContent = 'Success! Redirecting...';
+                    loginBtn.style.background = 'linear-gradient(135deg, #4ade80, #22c55e)';
+
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 500);
+                } else {
+                    // Show error message
+                    errorMsg.textContent = data.msg || 'Invalid email or password. Please try again.';
+                    errorMsg.style.display = 'block';
+                    console.error('Login failed:', data.msg);
+
+                    // Reset button
+                    loginBtn.disabled = false;
+                    loginBtn.textContent = 'Login';
+                }
+            } catch (err) {
+                console.error('Login error:', err);
+
+                // Show connection error
+                errorMsg.textContent = 'Connection error. Please check if the server is running on localhost:3000';
+                errorMsg.style.display = 'block';
+
+                // Reset button
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Login';
+            }
+        });
+    </script>
+</body>
+
+</html>

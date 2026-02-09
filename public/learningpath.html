@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Path - EduFusion</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/learningpath.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-card">
+        <div class="nav-logo">
+            <h1 class="gradient-text">EduFusion</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="learning-path-header glass-card">
+            <div>
+                <h2 class="gradient-text">Learning Path Visualizer</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Explore your learning journey and unlock new
+                    topics</p>
+            </div>
+            <div class="path-stats">
+                <div class="stat-item">
+                    <span class="stat-value" id="completed-topics">0</span>
+                    <span class="stat-label">Completed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="available-topics">0</span>
+                    <span class="stat-label">Available</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="locked-topics">0</span>
+                    <span class="stat-label">Locked</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject Selector -->
+        <div class="subject-selector glass-card">
+            <label>Select Subject:</label>
+            <div class="subject-buttons">
+                <button class="subject-btn active" data-subject="mathematics">📐 Mathematics</button>
+                <button class="subject-btn" data-subject="physics">⚡ Physics</button>
+                <button class="subject-btn" data-subject="chemistry">⚗️ Chemistry</button>
+                <button class="subject-btn" data-subject="computer-science">💻 Computer Science</button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="learning-path-content">
+            <!-- Skill Tree Visualization -->
+            <div class="skill-tree-panel glass-card">
+                <div class="tree-controls">
+                    <button id="zoom-in-btn" class="control-btn">🔍+</button>
+                    <button id="zoom-out-btn" class="control-btn">🔍-</button>
+                    <button id="reset-view-btn" class="control-btn">⟲</button>
+                </div>
+                <div id="skill-tree-container">
+                    <!-- D3.js visualization will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Topic Details Panel -->
+            <div class="topic-details-panel glass-card">
+                <div id="no-selection" class="empty-state">
+                    <div class="empty-icon">🎯</div>
+                    <h3>Select a Topic</h3>
+                    <p>Click on any node in the skill tree to view details and unlock requirements</p>
+                </div>
+
+                <div id="topic-details" style="display: none;">
+                    <div class="topic-header">
+                        <div class="topic-icon" id="topic-icon">📚</div>
+                        <div>
+                            <h3 id="topic-title">Topic Name</h3>
+                            <span class="topic-status" id="topic-status">Locked</span>
+                        </div>
+                    </div>
+
+                    <div class="topic-description">
+                        <h4>Description</h4>
+                        <p id="topic-desc">Topic description goes here</p>
+                    </div>
+
+                    <div class="topic-prerequisites" id="prerequisites-section">
+                        <h4>Prerequisites</h4>
+                        <div id="prerequisites-list" class="prereq-list">
+                            <!-- Prerequisites will be listed here -->
+                        </div>
+                    </div>
+
+                    <div class="topic-unlocks" id="unlocks-section">
+                        <h4>Unlocks</h4>
+                        <div id="unlocks-list" class="unlocks-list">
+                            <!-- Future unlockable topics -->
+                        </div>
+                    </div>
+
+                    <div class="topic-resources">
+                        <h4>Related Resources</h4>
+                        <div class="resource-list" id="resource-list">
+                            <!-- Resources will be dynamically added -->
+                        </div>
+                    </div>
+
+                    <div class="topic-actions">
+                        <button id="start-learning-btn" class="btn btn-primary" style="display: none;">
+                            Start Learning
+                        </button>
+                        <button id="mark-complete-btn" class="btn btn-primary" style="display: none;">
+                            Mark as Complete
+                        </button>
+                        <button id="locked-info-btn" class="btn btn-secondary" style="display: none;">
+                            🔒 Complete Prerequisites First
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended Path Section -->
+        <div class="recommended-path glass-card">
+            <h3>🚀 Recommended Next Steps</h3>
+            <div id="recommended-topics" class="recommended-list">
+                <!-- Recommended topics will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/learningpath.js"></script>
+</body>
+
+</html>

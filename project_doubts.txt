@@ -1,0 +1,75 @@
+# EduFusion Project Questions & Doubts
+# Use this file to log any questions, bugs, or feature requests.
+
+[DATE: 2025-12-08]
+---------------------------------------------------
+1. While generating mind maps it is not looking attractive. Change it and make it look good.
+
+--- Project Structure ---
+/EduFusion final/
+  public/
+    index.html
+    login.html
+    signup.html
+    dashboard.html
+    deepdive.html
+    quiz.html
+    mindmap.html
+    studyplan.html
+    flashcards.html
+    doubt.html
+    questionbank.html
+    hints.html
+    quiz-history.html
+    css/
+      styles.css
+    js/
+      global.js
+      tts.js
+      mindmap.js
+      ...
+  server/
+    server.js
+    routes/
+      deepDive.js
+      questionbank.js
+      hints.js
+      quiz.js
+      auth.js
+    controllers/
+      deepDiveController.js
+      questionBankController.js
+      hintsController.js
+      quizController.js
+      authController.js
+  .env
+  README.md
+  project_doubts.txt
+--- Project Architecture ---
+
+**Frontend**
+- HTML5, CSS3 (glassmorphism, neon theme), Vanilla JavaScript in `public/`
+- Pages: dashboard, quiz, mindmap, deepdive, studyplan, flashcards, doubt, questionbank, hints, quiz-history
+- Global TTS controller, dynamic greetings, staggered animations, premium UI components
+
+**Backend**
+- Node.js with Express (`server/`)
+- REST API endpoints under `/api/*`
+- Controllers handle business logic and integrate Gemini AI via a service layer
+- Routes for auth, quiz, deep dive, question bank, hints, mind map, etc.
+
+**AI Integration**
+- Gemini 2.5 Flash model for content generation (Deep Dive, Question Bank, Hints, Mind Maps)
+- Centralized Gemini service (`server/services/gemini.js` or similar) used by controllers
+
+**Database**
+- MongoDB with Mongoose models (User, Quiz, Progress, etc.) in `server/models/`
+
+**Authentication & Security**
+- JWT tokens, password hashing (bcrypt), auth middleware for protected routes
+
+**DevOps / Tooling**
+- npm scripts (`npm start`, `npm run dev`), environment variables in `.env`
+- Live development with `npm start` running the Express server and serving static assets
+
+--- End of Architecture ---

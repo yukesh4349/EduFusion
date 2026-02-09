@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - EduFusion</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .test-section {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .test-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .test-button:hover {
+            background: #2563eb;
+        }
+
+        .result {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .success {
+            color: #10b981;
+        }
+
+        .error {
+            color: #ef4444;
+        }
+
+        h1 {
+            color: #3b82f6;
+        }
+
+        h2 {
+            color: #9b59ff;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🔧 EduFusion API Test Page</h1>
+    <p>This page tests all new API endpoints to verify they're working.</p>
+
+    <!-- Daily Insight Test -->
+    <div class="test-section">
+        <h2>1. Daily Insight API</h2>
+        <button class="test-button" onclick="testInsight()">Test /api/insights/daily</button>
+        <div id="insight-result" class="result"></div>
+    </div>
+
+    <!-- Tasks API Test -->
+    <div class="test-section">
+        <h2>2. Dynamic Tasks API</h2>
+        <button class="test-button" onclick="testTasks()">Test /api/tasks/upcoming</button>
+        <div id="tasks-result" class="result"></div>
+    </div>
+
+    <!-- Dashboard Features Test -->
+    <div class="test-section">
+        <h2>3. Dashboard Features Script</h2>
+        <button class="test-button" onclick="testDashboardFeatures()">Test dashboard-features.js</button>
+        <div id="dashboard-result" class="result"></div>
+    </div>
+
+    <!-- TTS Integration Test -->
+    <div class="test-section">
+        <h2>4. TTS Integration Script</h2>
+        <button class="test-button" onclick="testTTSIntegration()">Test tts-integration.js</button>
+        <div id="tts-result" class="result"></div>
+    </div>
+
+    <!-- Cache Test -->
+    <div class="test-section">
+        <h2>5. Cache Status</h2>
+        <button class="test-button" onclick="checkCache()">Check JavaScript Files</button>
+        <div id="cache-result" class="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+
+        async function testInsight() {
+            const resultDiv = document.getElementById('insight-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                const res = await fetch(`${API_URL}/insights/daily`);
+                const data = await res.json();
+
+                if (data.insight) {
+                    resultDiv.innerHTML = `<span class="success">✅ SUCCESS</span>\n\nInsight: ${data.insight}\nDate: ${data.date}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ FAIL</span>\n\nUnexpected response: ${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<span class="error">❌ ERROR</span>\n\n${err.message}`;
+            }
+        }
+
+        async function testTasks() {
+            const resultDiv = document.getElementById('tasks-result');
+            resultDiv.innerHTML = 'Testing...';
+
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    resultDiv.innerHTML = `<span class="error">❌ NO AUTH TOKEN</span>\n\nYou need to login first. Go to dashboard and login, then come back.`;
+                    return;
+                }
+
+                const res = await fetch(`${API_URL}/tasks/upcoming`, {
+                    headers: { 'x-auth-token': token }
+                });
+                const data = await res.json();
+
+                if (data.tasks) {
+                    resultDiv.innerHTML = `<span class="success">✅ SUCCESS</span>\n\nTasks received: ${data.tasks.length}\n\n${JSON.stringify(data.tasks, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ FAIL</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (err) {
+                resultDiv.innerHTML = `<span class="error">❌ ERROR</span>\n\n${err.message}`;
+            }
+        }
+
+        function testDashboardFeatures() {
+            const resultDiv = document.getElementById('dashboard-result');
+
+            if (typeof initDashboardFeatures !== 'undefined') {
+                resultDiv.innerHTML = `<span class="success">✅ dashboard-features.js LOADED</span>\n\nFunction 'initDashboardFeatures' is available.`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">❌ dashboard-features.js NOT LOADED</span>\n\nProbably browser cache issue.\n\nFix: Press Ctrl+Shift+R to hard refresh.`;
+            }
+        }
+
+        function testTTSIntegration() {
+            const resultDiv = document.getElementById('tts-result');
+
+            if (typeof TTSManager !== 'undefined') {
+                resultDiv.innerHTML = `<span class="success">✅ tts-integration.js LOADED</span>\n\nClass 'TTSManager' is available.`;
+            } else {
+                resultDiv.innerHTML = `<span class="error">❌ tts-integration.js NOT LOADED</span>\n\nProbably browser cache issue.\n\nFix: Press Ctrl+Shift+R to hard refresh.`;
+            }
+        }
+
+        async function checkCache() {
+            const resultDiv = document.getElementById('cache-result');
+            const scripts = [
+                '/js/global.js',
+                '/js/tts.js',
+                '/js/tts-integration.js',
+                '/js/spa.js',
+                '/js/dashboard-features.js',
+                '/js/research.js',
+                '/js/mindmap.js'
+            ];
+
+            resultDiv.innerHTML = 'Checking scripts...\n\n';
+
+            for (const script of scripts) {
+                try {
+                    const res = await fetch(script, { cache: 'no-cache' });
+                    const status = res.ok ? '✅' : '❌';
+                    const size = res.headers.get('content-length') || 'unknown';
+                    resultDiv.innerHTML += `${status} ${script} (${size} bytes)\n`;
+                } catch (err) {
+                    resultDiv.innerHTML += `❌ ${script} - ERROR: ${err.message}\n`;
+                }
+            }
+        }
+
+        // Auto-run on load
+        window.addEventListener('load', () => {
+            console.log('API Test Page Loaded');
+            console.log('Click buttons to test each endpoint');
+        });
+    </script>
+</body>
+
+</html>

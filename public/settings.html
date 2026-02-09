@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body style="background: transparent;">
+
+    <div class="container section" style="padding-top: 0;">
+        <div class="fade-in" style="margin-bottom: 40px;">
+            <h1 style="margin-bottom: 10px;">⚙️ Settings</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Manage your account preferences and customize your
+                experience</p>
+        </div>
+
+        <!-- Account Settings -->
+        <div class="glass-card fade-in" style="padding: 40px; margin-bottom: 30px;">
+            <h2 style="margin-bottom: 25px; color: var(--primary);">👤 Account Settings</h2>
+
+            <!-- Profile Picture -->
+            <div style="margin-bottom: 30px; display: flex; align-items: center; gap: 20px;">
+                <div style="position: relative;">
+                    <img id="profile-preview" src="assets/default-avatar.png" alt="Profile"
+                        style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                    <label for="profile-upload"
+                        style="position: absolute; bottom: 0; right: 0; background: var(--primary); width: 25px; height: 25px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                        📷
+                    </label>
+                    <input type="file" id="profile-upload" accept="image/*" style="display: none;"
+                        onchange="previewProfileImage(event)">
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 5px;">Profile Picture</h4>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">Max size 2MB</p>
+                    <button onclick="uploadProfilePicture()" class="btn btn-outline"
+                        style="font-size: 0.8rem; padding: 5px 15px;">Save Photo</button>
+                </div>
+            </div>
+
+            <!-- Update Name -->
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Username</label>
+                <input type="text" id="new-name" placeholder="Enter new username"
+                    style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem; margin-bottom: 10px;">
+                <button onclick="updateName()" class="btn btn-primary" style="padding: 10px 25px;">Update
+                    Username</button>
+            </div>
+
+            <!-- Update Email (Display Only) -->
+            <div style="margin-bottom: 30px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Email</label>
+                <input type="email" id="current-email" readonly
+                    style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 8px; color: var(--text-muted); font-size: 1rem; cursor: not-allowed;">
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Email cannot be changed</p>
+            </div>
+
+            <!-- Change Password -->
+            <div>
+                <h3 style="margin-bottom: 20px; color: var(--secondary);">🔒 Change Password</h3>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600;">Current Password</label>
+                    <input type="password" id="current-password" placeholder="Enter current password"
+                        style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600;">New Password</label>
+                    <input type="password" id="new-password" placeholder="Enter new password"
+                        style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem;">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600;">Confirm New Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm new password"
+                        style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem;">
+                </div>
+                <button onclick="changePassword()" class="btn btn-primary" style="padding: 10px 25px;">Change
+                    Password</button>
+            </div>
+        </div>
+
+        <!-- Education Profile Settings -->
+        <div class="glass-card fade-in" style="padding: 40px; margin-bottom: 30px;">
+            <h2 style="margin-bottom: 25px; color: var(--secondary);">🎓 Education Profile</h2>
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Type</label>
+                <select id="setting-edu-type" class="auth-input" onchange="toggleSettingEduFields()"
+                    style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white;">
+                    <option value="" disabled selected>Select Type</option>
+                    <option value="School" style="color: black;">School (Class 1-12)</option>
+                    <option value="College" style="color: black;">College / University</option>
+                </select>
+            </div>
+
+            <!-- School Fields -->
+            <div id="setting-school-fields" style="display: none; margin-bottom: 20px;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600;">Class / Standard</label>
+                    <select id="setting-edu-standard" class="auth-input"
+                        style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white;">
+                        <option value="" disabled selected>Select Class</option>
+                        <option value="Class 1" style="color: black;">Class 1</option>
+                        <option value="Class 2" style="color: black;">Class 2</option>
+                        <option value="Class 3" style="color: black;">Class 3</option>
+                        <option value="Class 4" style="color: black;">Class 4</option>
+                        <option value="Class 5" style="color: black;">Class 5</option>
+                        <option value="Class 6" style="color: black;">Class 6</option>
+                        <option value="Class 7" style="color: black;">Class 7</option>
+                        <option value="Class 8" style="color: black;">Class 8</option>
+                        <option value="Class 9" style="color: black;">Class 9</option>
+                        <option value="Class 10" style="color: black;">Class 10</option>
+                        <option value="Class 11" style="color: black;">Class 11</option>
+                        <option value="Class 12" style="color: black;">Class 12</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600;">Board</label>
+                    <input type="text" id="setting-edu-board" placeholder="e.g. CBSE, ICSE"
+                        style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem;">
+                </div>
+            </div>
+
+            <!-- College Fields -->
+            <div id="setting-college-fields" style="display: none; margin-bottom: 20px;">
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600;">Department / Major</label>
+                    <input type="text" id="setting-edu-major" placeholder="e.g. Computer Science"
+                        style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600;">Year</label>
+                    <select id="setting-edu-year" class="auth-input"
+                        style="width: 100%; max-width: 400px; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white;">
+                        <option value="" disabled selected>Select Year</option>
+                        <option value="1st Year" style="color: black;">1st Year</option>
+                        <option value="2nd Year" style="color: black;">2nd Year</option>
+                        <option value="3rd Year" style="color: black;">3rd Year</option>
+                        <option value="4th Year" style="color: black;">4th Year</option>
+                        <option value="Final Year" style="color: black;">Final Year</option>
+                    </select>
+                </div>
+            </div>
+
+            <button onclick="updateEducationSettings()" class="btn btn-primary" style="padding: 10px 25px;">Update
+                Profile</button>
+        </div>
+
+        <!-- Theme Settings -->
+        <div class="glass-card fade-in" style="padding: 40px; margin-bottom: 30px;">
+            <h2 style="margin-bottom: 25px; color: var(--primary);">🎨 Appearance</h2>
+            <div>
+                <label style="display: block; margin-bottom: 15px; font-weight: 600;">Theme</label>
+                <div style="display: flex; gap: 20px;">
+                    <button onclick="setTheme('dark')" id="dark-theme-btn" class="btn btn-primary"
+                        style="padding: 12px 30px; flex: 1; max-width: 200px;">
+                        🌙 Dark Mode
+                    </button>
+                    <button onclick="setTheme('light')" id="light-theme-btn" class="btn btn-outline"
+                        style="padding: 12px 30px; flex: 1; max-width: 200px;">
+                        ☀️ Light Mode
+                    </button>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 15px;">
+                    Current theme: <span id="current-theme" style="color: var(--primary); font-weight: 600;">Dark</span>
+                </p>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
+                    💡 Note: Light mode is coming soon! Currently, only dark mode is available.
+                </p>
+            </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="glass-card fade-in" style="padding: 40px; border: 1px solid rgba(236, 72, 153, 0.3);">
+            <h2 style="margin-bottom: 25px; color: #ec4899;">⚠️ Danger Zone</h2>
+            <div
+                style="background: rgba(236, 72, 153, 0.1); padding: 20px; border-radius: 8px; border-left: 3px solid #ec4899;">
+                <h3 style="color: #ec4899; margin-bottom: 10px;">Delete Account</h3>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">Once you delete your account, there is no
+                    going back. All your data, progress, and achievements will be permanently deleted.</p>
+                <button onclick="deleteAccount()" class="btn" style="background: #ec4899; padding: 10px 25px;">Delete My
+                    Account</button>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="fade-in" style="margin-top: 40px; text-align: center;">
+            <button
+                onclick="if(window.parent && window.parent.navigateFromFrame) { window.parent.navigateFromFrame('dashboard'); } else { window.location.href = 'dashboard.html'; }"
+                class="btn btn-outline" style="padding: 12px 40px;">← Back to Dashboard</button>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/settings.js"></script>
+    <script>
+        checkAuth();
+        particlesJS.load('particles-js', 'assets/particles.json');
+    </script>
+</body>
+
+</html>

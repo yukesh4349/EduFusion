@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar Customizer - EduFusion</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/avatar.css">
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-card">
+        <div class="nav-logo">
+            <h1 class="gradient-text">EduFusion</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header with Coin Balance -->
+        <div class="avatar-header glass-card">
+            <h2 class="gradient-text">Avatar Customizer</h2>
+            <div class="coin-display">
+                <span class="coin-icon">🪙</span>
+                <span id="coin-balance">0</span>
+                <span class="coin-label">Coins</span>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="avatar-content">
+            <!-- Left Panel: Avatar Preview -->
+            <div class="avatar-preview-panel glass-card">
+                <h3>Your Avatar</h3>
+                <div class="avatar-preview">
+                    <svg id="avatar-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Background Circle -->
+                        <circle id="bg-circle" cx="100" cy="100" r="95" fill="#8b5cf6" opacity="0.2" />
+
+                        <!-- Body -->
+                        <ellipse id="avatar-body" cx="100" cy="150" rx="40" ry="50" fill="#3b82f6" />
+
+                        <!-- Head -->
+                        <circle id="avatar-head" cx="100" cy="80" r="35" fill="#fbbf24" />
+
+                        <!-- Eyes -->
+                        <circle cx="90" cy="75" r="4" fill="#1f2937" />
+                        <circle cx="110" cy="75" r="4" fill="#1f2937" />
+
+                        <!-- Mouth -->
+                        <path id="avatar-mouth" d="M 90 88 Q 100 93 110 88" stroke="#1f2937" stroke-width="2"
+                            fill="none" />
+
+                        <!-- Hair -->
+                        <path id="avatar-hair" d="M 65 70 Q 65 45 100 45 Q 135 45 135 70" fill="#8b5cf6" />
+
+                        <!-- Accessory Slot -->
+                        <g id="avatar-accessory"></g>
+                    </svg>
+                </div>
+                <button id="save-avatar-btn" class="btn btn-primary">Save Avatar</button>
+            </div>
+
+            <!-- Center Panel: Tabs (Shop/Inventory) -->
+            <div class="customization-panel glass-card">
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="shop">🛍️ Shop</button>
+                    <button class="tab-btn" data-tab="inventory">👕 Wardrobe</button>
+                </div>
+
+                <!-- Shop Tab -->
+                <div id="shop-tab" class="tab-content active">
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="hair">Hair</button>
+                        <button class="filter-btn" data-category="body">Body</button>
+                        <button class="filter-btn" data-category="accessories">Accessories</button>
+                        <button class="filter-btn" data-category="backgrounds">Backgrounds</button>
+                    </div>
+
+                    <div id="shop-items-grid" class="items-grid">
+                        <!-- Shop items will be dynamically loaded here -->
+                    </div>
+                </div>
+
+                <!-- Inventory Tab -->
+                <div id="inventory-tab" class="tab-content">
+                    <div class="category-filters">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="hair">Hair</button>
+                        <button class="filter-btn" data-category="body">Body</button>
+                        <button class="filter-btn" data-category="accessories">Accessories</button>
+                        <button class="filter-btn" data-category="backgrounds">Backgrounds</button>
+                    </div>
+
+                    <div id="inventory-items-grid" class="items-grid">
+                        <!-- Owned items will be displayed here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Item Details & Earning Tips -->
+            <div class="info-panel glass-card">
+                <div id="item-details" class="item-details" style="display: none;">
+                    <h3 id="item-name">Item Name</h3>
+                    <p id="item-description">Item description goes here</p>
+                    <div class="item-stats">
+                        <span class="rarity" id="item-rarity">Common</span>
+                        <span class="price" id="item-price">🪙 0</span>
+                    </div>
+                </div>
+
+                <div class="earning-tips">
+                    <h3>💰 Earn Coins</h3>
+                    <ul class="earning-list">
+                        <li>
+                            <span class="earn-icon">📝</span>
+                            <div>
+                                <strong>Complete Quizzes</strong>
+                                <small>Earn 10-50 coins per quiz</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="earn-icon">🎯</span>
+                            <div>
+                                <strong>Daily Login</strong>
+                                <small>Get 20 coins every day</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="earn-icon">🏆</span>
+                            <div>
+                                <strong>Unlock Achievements</strong>
+                                <small>Earn 50-200 coins</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="earn-icon">📈</span>
+                            <div>
+                                <strong>Level Up</strong>
+                                <small>Get 100 coins per level</small>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="earn-icon">🔥</span>
+                            <div>
+                                <strong>Maintain Streak</strong>
+                                <small>Bonus coins for streaks</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Confirmation Modal -->
+    <div id="purchase-modal" class="modal" style="display: none;">
+        <div class="modal-content glass-card">
+            <h3>Confirm Purchase</h3>
+            <p id="purchase-message">Are you sure you want to buy this item?</p>
+            <div class="modal-actions">
+                <button id="confirm-purchase-btn" class="btn btn-primary">Purchase</button>
+                <button id="cancel-purchase-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/avatar.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz History - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <a href="dashboard.html" style="text-decoration: none;">
+                <h2 class="gradient-text">EduFusion</h2>
+            </a>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button onclick="toggleTTS()" id="tts-btn" class="btn btn-outline"
+                    style="padding: 8px 16px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <span id="tts-icon">🔊</span> TTS
+                </button>
+                <button onclick="logout()" class="btn btn-primary" style="padding: 8px 20px;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container section">
+        <div class="fade-in" style="margin-bottom: 40px;">
+            <h1 style="margin-bottom: 10px;">📊 Quiz History</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Track your quiz performance and progress</p>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="fade-in"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px;">
+            <div class="glass-card" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--primary); font-size: 2rem;" id="total-quizzes">0</h3>
+                <p style="color: var(--text-muted);">Total Quizzes</p>
+            </div>
+            <div class="glass-card" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--secondary); font-size: 2rem;" id="avg-score">0%</h3>
+                <p style="color: var(--text-muted);">Average Score</p>
+            </div>
+            <div class="glass-card" style="padding: 20px; text-align: center;">
+                <h3 style="color: var(--accent); font-size: 2rem;" id="total-xp">0</h3>
+                <p style="color: var(--text-muted);">Total XP Earned</p>
+            </div>
+        </div>
+
+        <!-- Quiz List -->
+        <div id="quiz-list" class="fade-in">
+            <h2 style="margin-bottom: 25px;">Recent Quiz Attempts</h2>
+            <div id="quizzes-container">
+                <!-- Quiz cards will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" style="display: none; text-align: center; padding: 60px;">
+            <div class="glass-card" style="padding: 60px;">
+                <h3 style="color: var(--text-muted); margin-bottom: 15px;">No quiz history yet</h3>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Take your first quiz to start tracking your
+                    progress!</p>
+                <a href="quiz.html" class="btn btn-primary">Generate a Quiz</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/quiz-history.js"></script>
+    <script src="js/tts.js"></script>
+    <script>
+        checkAuth();
+        particlesJS.load('particles-js', 'assets/particles.json');
+    </script>
+</body>
+
+</html>

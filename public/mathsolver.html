@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Solver - EduFusion</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/mathsolver.css">
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar glass-card">
+        <div class="nav-logo">
+            <h1 class="gradient-text">EduFusion</h1>
+        </div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="solver-header glass-card">
+            <div>
+                <h2 class="gradient-text">🧮 Formula & Equation Solver</h2>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Upload a photo or type your equation for
+                    step-by-step solutions</p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <button id="history-btn" class="btn btn-outline">📚 History</button>
+            </div>
+        </div>
+
+        <!-- Input Methods -->
+        <div class="solver-content">
+            <!-- Left Panel: Input -->
+            <div class="input-panel glass-card">
+                <div class="input-tabs">
+                    <button class="input-tab active" data-tab="photo">📷 Photo</button>
+                    <button class="input-tab" data-tab="text">⌨️ Type It</button>
+                </div>
+
+                <!-- Photo Upload Tab -->
+                <div id="photo-tab" class="tab-panel active">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">📸</div>
+                        <h3>Upload Math Problem</h3>
+                        <p>Take a photo or upload an image of your equation</p>
+                        <input type="file" id="image-input" accept="image/*" style="display: none;">
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button id="upload-btn" class="btn btn-primary">📁 Choose File</button>
+                            <button id="camera-btn" class="btn btn-outline">📷 Take Photo</button>
+                        </div>
+                    </div>
+
+                    <div id="image-preview" class="image-preview" style="display: none;">
+                        <img id="preview-img" alt="Equation">
+                        <button id="remove-image-btn" class="btn btn-secondary" style="margin-top: 1rem;">❌
+                            Remove</button>
+                    </div>
+                </div>
+
+                <!-- Text Input Tab -->
+                <div id="text-tab" class="tab-panel">
+                    <div class="text-input-area">
+                        <h3>Type Your Equation</h3>
+                        <textarea id="equation-input"
+                            placeholder="Enter your equation...&#10;&#10;Examples:&#10;• 2x + 5 = 15&#10;• x² - 4x + 4 = 0&#10;• ∫(x² + 2x) dx&#10;• d/dx (3x² + 5x)"></textarea>
+                        <div class="quick-symbols">
+                            <span class="symbol-legend">Quick symbols:</span>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('²')">x²</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('³')">x³</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('√')">√</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('∫')">∫</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('∞')">∞</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('π')">π</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('≠')">≠</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('≤')">≤</button>
+                            <button class="symbol-btn" onclick="mathSolver.insertSymbol('≥')">≥</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="solve-btn" class="btn btn-primary solve-btn">✨ Solve with AI</button>
+            </div>
+
+            <!-- Right Panel: Solution -->
+            <div class="solution-panel glass-card">
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon">🎯</div>
+                    <h3>Ready to Solve</h3>
+                    <p>Upload an image or type an equation to get started!</p>
+                </div>
+
+                <div id="solution-display" style="display: none;">
+                    <div class="solution-header">
+                        <h3>Solution</h3>
+                        <button id="save-solution-btn" class="btn btn-outline" style="padding: 0.5rem 1rem;">💾
+                            Save</button>
+                    </div>
+
+                    <div class="equation-display">
+                        <h4>Equation:</h4>
+                        <div id="equation-render" class="math-render"></div>
+                    </div>
+
+                    <div class="steps-container">
+                        <h4>Step-by-Step Solution:</h4>
+                        <div id="solution-steps"></div>
+                    </div>
+
+                    <div class="answer-display">
+                        <h4>Final Answer:</h4>
+                        <div id="final-answer" class="math-render"></div>
+                    </div>
+
+                    <div class="practice-section">
+                        <h4>🎯 Practice Similar Problems</h4>
+                        <button id="generate-similar-btn" class="btn btn-primary" style="width: 100%;">Generate Practice
+                            Problems</button>
+                        <div id="similar-problems" class="similar-problems-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution History -->
+        <div id="history-view" class="glass-card" style="display: none; padding: 2rem; margin-top: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3>Solution History</h3>
+                <button id="close-history-btn" class="btn btn-secondary">Close</button>
+            </div>
+            <div id="history-list" class="history-grid"></div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loader-spinner"></div>
+        <p class="loading-text">Solving with AI...</p>
+    </div>
+
+    <script src="js/mathsolver.js"></script>
+</body>
+
+</html>

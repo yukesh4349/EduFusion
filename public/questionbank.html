@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Bank Generator - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <a href="dashboard.html" style="text-decoration: none;">
+                <h2 class="gradient-text">EduFusion</h2>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container section">
+        <div class="fade-in" style="margin-bottom: 40px;">
+            <h1 style="margin-bottom: 10px;">📋 Question Bank Generator</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Generate comprehensive question banks from any topic
+                or uploaded notes</p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="glass-card fade-in" style="padding: 40px; margin-bottom: 30px;">
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Enter Topic</label>
+                <input type="text" id="topic-input" placeholder="e.g., Photosynthesis, World War II, Calculus..."
+                    style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; font-size: 1rem;">
+            </div>
+
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600;">Or Upload Notes (Optional)</label>
+                <input type="file" id="file-input" accept=".pdf,.docx,.txt,image/*"
+                    style="width: 100%; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white;">
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">Supported: PDF, DOCX, TXT,
+                    Images (Max 10MB)</p>
+            </div>
+
+            <button onclick="generateQuestionBank()" class="btn btn-primary"
+                style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                Generate Question Bank
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" style="display: none; text-align: center; padding: 40px;">
+            <div class="glass-card" style="padding: 40px;">
+                <h3 style="color: var(--primary);">Generating Questions...</h3>
+                <p style="color: var(--text-muted); margin-top: 10px;">This may take a few moments</p>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" style="display: none;">
+            <!-- MCQs Section -->
+            <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+                <h2 style="color: var(--primary); margin-bottom: 20px;">📌 Multiple Choice Questions</h2>
+                <div id="mcqs-container"></div>
+            </div>
+
+            <!-- Short Answer Questions -->
+            <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+                <h2 style="color: var(--secondary); margin-bottom: 20px;">✍️ Short Answer Questions</h2>
+                <div id="short-container"></div>
+            </div>
+
+            <!-- Long Answer Questions -->
+            <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+                <h2 style="color: var(--accent); margin-bottom: 20px;">📝 Long Answer Questions</h2>
+                <div id="long-container"></div>
+            </div>
+
+            <!-- Summary Points -->
+            <div class="glass-card fade-in" style="padding: 30px; margin-bottom: 30px;">
+                <h2 style="color: #4ade80; margin-bottom: 20px;">💡 Key Summary Points</h2>
+                <div id="summary-container"></div>
+            </div>
+
+            <!-- Difficulty Breakdown -->
+            <div class="glass-card fade-in" style="padding: 30px;">
+                <h2 style="color: #f59e0b; margin-bottom: 20px;">📊 Difficulty Analysis</h2>
+                <div id="difficulty-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/questionbank.js"></script>
+    <script src="js/tts.js"></script>
+    <script>
+        checkAuth();
+        particlesJS.load('particles-js', 'assets/particles.json');
+    </script>
+</body>
+
+</html>

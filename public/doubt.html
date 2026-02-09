@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doubt Solver - EduFusion</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <nav class="glass-nav">
+        <div class="container"
+            style="display: flex; justify-content: space-between; align-items: center; padding: 20px;">
+            <h2 class="gradient-text"><a href="dashboard.html" style="text-decoration: none; color: inherit;">🎓</a>
+            </h2>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button onclick="toggleTTS()" id="tts-btn" class="btn btn-outline"
+                    style="padding: 8px 16px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px;">
+                    <span id="tts-icon">🔊</span> TTS
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container section">
+        <h1 class="gradient-text fade-in" style="text-align: center; margin-bottom: 40px;">AI Doubt Solver</h1>
+
+        <div class="glass-card fade-in" style="max-width: 700px; margin: 0 auto; padding: 30px; margin-bottom: 30px;">
+            <textarea id="doubt-text" placeholder="Type your question here..."
+                style="width: 100%; height: 150px; padding: 15px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white; outline: none; resize: vertical; margin-bottom: 20px;"></textarea>
+
+            <!-- Image Upload Section -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;">Or
+                    Upload an Image of Your Question</label>
+                <input type="file" id="doubt-image" accept="image/*"
+                    style="width: 100%; padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 8px; color: white;"
+                    onchange="previewImage(this)">
+                <div id="image-preview" style="margin-top: 15px; display: none;">
+                    <img id="preview-img"
+                        style="max-width: 100%; border-radius: 8px; border: 1px solid var(--glass-border);">
+                    <button onclick="clearImage()" class="btn btn-outline"
+                        style="margin-top: 10px; padding: 5px 15px; font-size: 0.9rem;">Clear Image</button>
+                </div>
+            </div>
+
+            <button id="solve-btn" class="btn btn-primary" style="width: 100%;">Solve Doubt</button>
+        </div>
+
+        <div id="loading" style="display: none; text-align: center; margin: 50px;">
+            <div class="float-anim" style="font-size: 2rem;">🤔 Analyzing...</div>
+        </div>
+
+        <div id="ocr-loading" style="display: none; text-align: center; margin: 50px;">
+            <div class="float-anim" style="font-size: 2rem;">👁️ Reading Image...</div>
+            <p style="color: var(--text-muted); margin-top: 10px;">Extracting text from image...</p>
+        </div>
+
+        <div id="solution-area" class="glass-card fade-in"
+            style="display: none; max-width: 800px; margin: 0 auto; padding: 40px;">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Solution</h2>
+            <div id="solution-content" style="line-height: 1.6;"></div>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/tts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+    <script>
+        checkAuth();
+        particlesJS.load('particles-js', 'assets/particles.json');
+
+        let uploadedImage = null;
+
+        // Preview uploaded image
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                uploadedImage = input.files[0];
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('preview-img').src = e.target.result;
+                    document.getElementById('image-preview').style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Clear uploaded image
+        function clearImage() {
+            document.getElementById('doubt-image').value = '';
+            document.getElementById('image-preview').style.display = 'none';
+            uploadedImage = null;
+        }
+
+        // Extract text from image using Tesseract.js
+        async function extractTextFromImage(imageFile) {
+            try {
+                document.getElementById('ocr-loading').style.display = 'block';
+
+                const { data: { text } } = await Tesseract.recognize(
+                    imageFile,
+                    'eng',
+                    {
+                        logger: m => {
+                            if (m.status === 'recognizing text') {
+                                console.log(`OCR Progress: ${Math.round(m.progress * 100)}%`);
+                            }
+                        }
+                    }
+                );
+
+                document.getElementById('ocr-loading').style.display = 'none';
+                return text.trim();
+            } catch (error) {
+                document.getElementById('ocr-loading').style.display = 'none';
+                console.error('OCR Error:', error);
+                throw new Error('Failed to extract text from image. Please try a clearer image or type your question.');
+            }
+        }
+
+        document.getElementById('solve-btn').addEventListener('click', async () => {
+            let questionText = document.getElementById('doubt-text').value.trim();
+
+            // Check if image or text is provided
+            if (!questionText && !uploadedImage) {
+                alert('Please enter a question or upload an image');
+                return;
+            }
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('solution-area').style.display = 'none';
+
+            try {
+                const token = localStorage.getItem('token');
+
+                // Use FormData to send both text and image
+                const formData = new FormData();
+                if (questionText) {
+                    formData.append('text', questionText);
+                }
+                if (uploadedImage) {
+                    formData.append('image', uploadedImage);
+                }
+
+                const res = await fetch(`${API_URL}/doubt/solve`, {
+                    method: 'POST',
+                    headers: {
+                        'x-auth-token': token
+                        // Don't set Content-Type - browser will set it with boundary for multipart/form-data
+                    },
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || 'Failed to solve doubt');
+                }
+
+                // Display extracted question if available
+                if (data.extractedQuestion && !questionText) {
+                    document.getElementById('doubt-text').value = data.extractedQuestion;
+                }
+
+                // Enhanced solution display with step-by-step sections
+                let html = `<div style="margin-bottom: 25px;">
+                    <h3 style="color: var(--primary); margin-bottom: 15px;">Answer</h3>
+                    <p style="font-size: 1.05rem; line-height: 1.7;">${data.answer}</p>
+                </div>`;
+
+                if (data.steps && data.steps.length > 0) {
+                    html += `<div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--secondary); margin-bottom: 15px;">📝 Step-by-Step Solution</h3>
+                        <ol style="padding-left: 20px; line-height: 1.8;">`;
+                    data.steps.forEach(step => {
+                        html += `<li style="margin-bottom: 15px; padding: 12px; background: rgba(255,255,255,0.03); border-radius: 8px;"><strong>Step:</strong> ${step}</li>`;
+                    });
+                    html += `</ol></div>`;
+                }
+
+                if (data.keyPoints && data.keyPoints.length > 0) {
+                    html += `<div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--accent); margin-bottom: 15px;">💡 Key Points</h3>
+                        <ul style="padding-left: 20px; line-height: 1.7;">`;
+                    data.keyPoints.forEach(point => {
+                        html += `<li style="margin-bottom: 10px; color: var(--text-muted);">${point}</li>`;
+                    });
+                    html += `</ul></div>`;
+                }
+
+                if (data.summary) {
+                    html += `<div style="padding: 20px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; border-left: 4px solid var(--primary);">
+                        <h4 style="color: #4ade80; margin-bottom: 10px;">Summary</h4>
+                        <p style="color: var(--text-muted);">${data.summary}</p>
+                    </div>`;
+                }
+
+                document.getElementById('solution-content').innerHTML = html;
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('solution-area').style.display = 'block';
+
+                // Clear the image after successful solve
+                if (uploadedImage) {
+                    clearImage();
+                }
+            } catch (err) {
+                console.error(err);
+                alert(err.message || 'Failed to solve doubt. Please try again.');
+                document.getElementById('loading').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
